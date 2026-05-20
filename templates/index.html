@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件托管服务</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>文件托管服务</h1>
+        </header>
+
+        <main>
+            <!-- 上传区域 -->
+            <section class="upload-section">
+                <div id="drop-area" class="drop-area">
+                    <p>拖拽文件到此处或</p>
+                    <button id="select-file-btn" class="btn-primary">选择文件</button>
+                    <input type="file" id="file-input" multiple>
+                </div>
+
+                <!-- 上传进度 -->
+                <div id="upload-progress" class="upload-progress" style="display: none;">
+                    <div class="progress-info">
+                        <span id="upload-filename"></span>
+                        <span id="upload-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文件列表 -->
+            <section class="file-list-section">
+                <div class="file-list-header">
+                    <h2>文件列表</h2>
+                    <div class="sort-controls">
+                        <label for="sort-by">排序方式:</label>
+                        <select id="sort-by">
+                            <option value="upload_time" selected>上传时间</option>
+                            <option value="name">文件名</option>
+                            <option value="size">文件大小</option>
+                        </select>
+                        <button id="sort-order" class="btn-small">▼ 降序</button>
+                    </div>
+                </div>
+
+                <div class="file-list-container">
+                    <table id="file-table" class="file-table">
+                        <thead>
+                            <tr>
+                                <th>文件名</th>
+                                <th>大小</th>
+                                <th>上传时间</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="file-list-body">
+                            <!-- 文件列表将通过 JavaScript 动态生成 -->
+                        </tbody>
+                    </table>
+
+                    <div id="empty-state" class="empty-state" style="display: none;">
+                        <p>暂无文件，请上传文件</p>
+                    </div>
+
+                    <!-- 分页控件 -->
+                    <div id="pagination" class="pagination" style="display: none;">
+                        <button id="prev-page" class="btn-small" disabled>上一页</button>
+                        <span id="page-info" class="page-info">第 1 页 / 共 1 页</span>
+                        <button id="next-page" class="btn-small" disabled>下一页</button>
+                        <select id="page-size-select" class="page-size-select">
+                            <option value="10">10条/页</option>
+                            <option value="20" selected>20条/页</option>
+                            <option value="50">50条/页</option>
+                            <option value="100">100条/页</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 文件托管服务</p>
+        </footer>
+    </div>
+
+    <!-- 确认删除对话框 -->
+    <div id="confirm-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>确认删除</h3>
+            <p id="confirm-message">确定要删除此文件吗？</p>
+            <div class="modal-actions">
+                <button id="confirm-cancel" class="btn-secondary">取消</button>
+                <button id="confirm-delete" class="btn-danger">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
